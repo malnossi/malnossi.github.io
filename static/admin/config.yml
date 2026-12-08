@@ -1,0 +1,29 @@
+backend:
+  name: github
+  repo: malnossi/malnossi.github.io
+
+media_folder: static/
+public_folder: /static
+collections:
+  - name: blog
+    label: Blog
+    folder: content/blog
+    format: toml-frontmatter
+    create: true
+    fields:
+      - { name: title, label: Title }
+      - { name: date, label: Date, widget: datetime, type: date }
+      - { name: description, label: Description, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+      - name: taxonomies
+        label: Taxonomies
+        widget: object
+        fields:
+          - { name: tags, label: Tags, widget: list, required: false }
+      - name: extra
+        label: Extra
+        widget: object
+        required: false
+        fields:
+          - { name: image, label: Image, widget: image, required: false }
+      - { name: body, label: Body, widget: markdown }
